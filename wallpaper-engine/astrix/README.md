@@ -1,41 +1,54 @@
-# Astrix: Wallpaper Engine workspace
+# Astrix: Wallpaper Engine scene
 
-An animated web wallpaper for the Astrix Discord bot: a glowing, slowly spinning asterisk emblem,
-drifting particles, a clock, and an optional live status panel.
+A cinematic real-time 3D wallpaper for the Astrix Discord bot. It shows a glass-and-neon asterisk
+emblem floating over a wet, reflective floor, with a volumetric light beam, drifting dust,
+out-of-focus bokeh lights, bloom, film grain and mouse parallax. Built with Three.js and
+bundled into `astrix.js`, so it runs fully offline.
 
 ## Install
 
 1. Copy this `astrix` folder to your Windows PC.
-2. In Wallpaper Engine, click **Open Wallpaper → Open from File** and pick `index.html`.
-   (Or open the Editor, choose **Create Wallpaper**, and drop `index.html` in.)
-3. Change the settings in the wallpaper's properties panel on the right.
+2. In Wallpaper Engine, choose **Open Wallpaper → Open from File** and pick `index.html`.
+3. For mouse parallax, turn on **Settings → General → Mouse input** (on by default for web wallpapers).
 
 ## Settings
 
 | Setting | What it does |
 |---|---|
-| Scheme / Accent color | The two gradient colors (default Discord blurple and pink) |
-| Bot name, Tagline | The text under the logo |
+| Scheme / Accent color | Neon core gradient, floor light, horizon glow and bokeh tint |
+| Bot name, Tagline, Show name | Text in the top-left corner |
 | Show clock, 24-hour clock | Clock in the top-right corner |
-| Particle count, Spin speed | Animation density and speed |
-| React to audio | The emblem pulses with your system audio |
+| Render quality | Low / Medium / High. Use Low on laptops or integrated graphics |
+| Glow strength | Bloom amount |
+| Light beam | The overhead volumetric light |
+| Dust particles, Spin speed, Mouse parallax | Atmosphere and motion |
+| React to audio | The neon and lights pulse with your system audio |
 | Status URL | Optional. A JSON endpoint from your bot; shown bottom-left |
+
+The wallpaper also respects Wallpaper Engine's FPS limit.
 
 ## Live status (optional)
 
-Have your bot serve JSON over HTTP, for example with discord.js plus a tiny HTTP server:
+Have the bot serve JSON over HTTP, for example with discord.js:
 
 ```js
 require("http").createServer((req, res) => {
   res.writeHead(200, { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" });
   res.end(JSON.stringify({
     status: "online",
-    guilds: client.guilds.cache.size,
+    servers: client.guilds.cache.size,
     ping: client.ws.ping + " ms",
     uptime: Math.floor(client.uptime / 3.6e6) + " h",
   }));
 }).listen(8787);
 ```
 
-Then set **Status URL** to `http://localhost:8787`. Every top-level key with a plain value
-becomes a row. Keep the CORS header, or the wallpaper can't read the response.
+Set **Status URL** to `http://localhost:8787`. Every top-level key with a plain value becomes a row.
+
+## Editing the scene
+
+The readable source is in `../src/main.js`. After changing it:
+
+```
+cd ../src && npm install && npm run build
+```

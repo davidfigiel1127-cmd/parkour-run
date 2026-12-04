@@ -5,23 +5,24 @@
 <title>Astrix</title>
 <style>
   :root { --main: rgb(88,101,242); --accent: rgb(235,69,158); }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0c14; color: #e8e9f3;
-    font-family: "Segoe UI", "gg sans", system-ui, sans-serif; user-select: none; }
-  canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
-  #title { position: fixed; left: 50%; top: 66%; transform: translateX(-50%); text-align: center; pointer-events: none; }
-  #name { font-size: 4.2vmin; font-weight: 700; letter-spacing: .35em; text-transform: uppercase; margin-right: -.35em;
-    text-shadow: 0 0 2vmin var(--main); }
-  #tagline { margin-top: 1vmin; font-size: 1.6vmin; opacity: .6; letter-spacing: .12em; }
-  #tagline::before { content: ""; display: inline-block; width: .9vmin; height: .9vmin; border-radius: 50%;
-    background: #3ba55d; margin-right: .8vmin; vertical-align: middle; box-shadow: 0 0 1vmin #3ba55d; }
-  #clock { position: fixed; top: 4vmin; right: 5vmin; text-align: right; pointer-events: none; }
-  #time { font-size: 6vmin; font-weight: 300; font-variant-numeric: tabular-nums; }
-  #date { font-size: 1.6vmin; opacity: .55; letter-spacing: .15em; text-transform: uppercase; }
-  #status { position: fixed; left: 5vmin; bottom: 5vmin; min-width: 24vmin; padding: 1.6vmin 2vmin;
-    background: rgba(20,22,36,.55); border: 1px solid rgba(255,255,255,.08); border-radius: 1.2vmin;
-    backdrop-filter: blur(8px); font-size: 1.5vmin; display: none; }
-  #status h3 { margin: 0 0 1vmin; font-size: 1.2vmin; letter-spacing: .2em; opacity: .55; text-transform: uppercase; }
-  #status .row { display: flex; justify-content: space-between; gap: 3vmin; padding: .35vmin 0; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #05060b; color: #eceef6;
+    font-family: "Segoe UI Variable Display", "Segoe UI", "gg sans", system-ui, sans-serif; user-select: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #title { position: fixed; left: 5.5vmin; top: 5vmin; pointer-events: none; }
+  #name { font-size: 3.4vmin; font-weight: 600; letter-spacing: .6em; line-height: 1.6; text-transform: uppercase;
+    color: rgba(255,255,255,.92); text-shadow: 0 0 3vmin color-mix(in srgb, var(--main) 70%, transparent); }
+  #tagline { margin-top: 1.2vmin; font-size: 1.35vmin; letter-spacing: .25em; text-transform: uppercase; opacity: .5; }
+  #tagline::before { content: ""; display: inline-block; width: .7vmin; height: .7vmin; border-radius: 50%;
+    background: #3ba55d; margin-right: 1vmin; vertical-align: middle; box-shadow: 0 0 1.2vmin #3ba55d; }
+  #clock { position: fixed; top: 5vmin; right: 5.5vmin; text-align: right; pointer-events: none; }
+  #time { font-size: 7vmin; font-weight: 200; line-height: 1; font-variant-numeric: tabular-nums;
+    text-shadow: 0 .3vmin 2vmin rgba(0,0,0,.6); }
+  #date { margin-top: 1vmin; font-size: 1.4vmin; opacity: .55; letter-spacing: .25em; text-transform: uppercase; }
+  #status { position: fixed; left: 5.5vmin; bottom: 5.5vmin; min-width: 24vmin; padding: 1.6vmin 2vmin;
+    background: rgba(14,16,26,.45); border: 1px solid rgba(255,255,255,.07); border-radius: 1.2vmin;
+    backdrop-filter: blur(14px); font-size: 1.45vmin; display: none; }
+  #status h3 { margin: 0 0 1vmin; font-size: 1.1vmin; letter-spacing: .25em; opacity: .5; font-weight: 600; text-transform: uppercase; }
+  #status .row { display: flex; justify-content: space-between; gap: 3vmin; padding: .35vmin 0; opacity: .85; }
   #status .row span:last-child { font-variant-numeric: tabular-nums; color: #fff; }
   #status .err { color: #ed4245; }
 </style>
@@ -30,134 +31,7 @@
 <canvas id="bg"></canvas>
 <div id="clock"><div id="time"></div><div id="date"></div></div>
 <div id="title"><div id="name">Astrix</div><div id="tagline">online · listening for /commands</div></div>
-<div id="status"><h3>Bot status</h3><div id="rows"></div></div>
-<script>
-(() => {
-  const cfg = { main: [88,101,242], accent: [235,69,158], particles: 160, spin: 25, audio: true,
-                clock: true, h24: false, statusUrl: "", statusEvery: 30 };
-  const cv = document.getElementById("bg"), ctx = cv.getContext("2d");
-  let W, H, DPR, parts = [], level = 0, t0 = performance.now(), statusTimer = null;
-
-  const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
-  const weColor = v => v.split(" ").map(x => Math.round(parseFloat(x) * 255));
-
-  function resize() {
-    DPR = window.devicePixelRatio || 1;
-    W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR;
-  }
-  function seed() {
-    parts = Array.from({ length: cfg.particles }, () => ({
-      x: Math.random(), y: Math.random(), z: .2 + Math.random() * .8,
-      vx: (Math.random() - .5) * .00012, vy: -.00004 - Math.random() * .00012, hue: Math.random() < .25 }));
-  }
-
-  function drawEmblem(cx, cy, r, rot, pulse) {
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
-    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 2.4);
-    g.addColorStop(0, rgb(cfg.main, .35 + pulse * .3)); g.addColorStop(1, rgb(cfg.main, 0));
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2.4, 0, Math.PI * 2); ctx.fill();
-    ctx.lineCap = "round";
-    for (let pass = 0; pass < 2; pass++) {
-      ctx.shadowBlur = pass ? r * .15 : r * .6;
-      ctx.shadowColor = rgb(pass ? cfg.accent : cfg.main);
-      ctx.lineWidth = r * (pass ? .16 : .24);
-      const lg = ctx.createLinearGradient(-r, -r, r, r);
-      lg.addColorStop(0, rgb(cfg.main, pass ? 1 : .5)); lg.addColorStop(1, rgb(cfg.accent, pass ? 1 : .5));
-      ctx.strokeStyle = lg;
-      for (let i = 0; i < 3; i++) {
-        const a = i * Math.PI / 3, len = r * (1 + pulse * .12);
-        ctx.beginPath(); ctx.moveTo(Math.cos(a) * -len, Math.sin(a) * -len);
-        ctx.lineTo(Math.cos(a) * len, Math.sin(a) * len); ctx.stroke();
-      }
-    }
-    ctx.restore();
-  }
-
-  function frame(now) {
-    const t = (now - t0) / 1000;
-    level *= .9;
-    const bg = ctx.createRadialGradient(W / 2, H * .42, 0, W / 2, H * .42, Math.max(W, H) * .8);
-    bg.addColorStop(0, "#161830"); bg.addColorStop(1, "#08090f");
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-
-    for (const p of parts) {
-      p.x += p.vx * p.z * 16; p.y += p.vy * p.z * 16 * (1 + level * 3);
-      if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
-      if (p.x < -.02) p.x = 1.02; else if (p.x > 1.02) p.x = -.02;
-      ctx.fillStyle = rgb(p.hue ? cfg.accent : cfg.main, .25 + p.z * .5);
-      ctx.beginPath(); ctx.arc(p.x * W, p.y * H, p.z * 1.8 * DPR, 0, Math.PI * 2); ctx.fill();
-    }
-
-    const r = Math.min(W, H) * .14, breathe = (Math.sin(t * 1.4) + 1) * .5 * .25;
-    drawEmblem(W / 2, H * .42, r, t * cfg.spin / 100, Math.min(1, breathe + level));
-    requestAnimationFrame(frame);
-  }
-
-  function tick() {
-    const d = new Date();
-    document.getElementById("time").textContent =
-      d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: !cfg.h24 });
-    document.getElementById("date").textContent =
-      d.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
-  }
-
-  // Expects JSON like {"status":"online","guilds":12,"users":3400,"ping":42,"uptime":"3d 4h"}.
-  // Every top-level key is shown as a row, so send whatever your bot exposes.
-  async function pollStatus() {
-    const box = document.getElementById("status"), rows = document.getElementById("rows");
-    if (!cfg.statusUrl) { box.style.display = "none"; return; }
-    box.style.display = "block";
-    try {
-      const res = await fetch(cfg.statusUrl, { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      rows.innerHTML = "";
-      for (const [k, v] of Object.entries(data)) {
-        if (typeof v === "object" && v !== null) continue;
-        const row = document.createElement("div"); row.className = "row";
-        const a = document.createElement("span"), b = document.createElement("span");
-        a.textContent = k; b.textContent = v; row.append(a, b); rows.append(row);
-      }
-    } catch (e) {
-      rows.innerHTML = ""; const er = document.createElement("div");
-      er.className = "err"; er.textContent = "Unreachable: " + e.message; rows.append(er);
-    }
-  }
-  function restartStatus() {
-    clearInterval(statusTimer); pollStatus();
-    if (cfg.statusUrl) statusTimer = setInterval(pollStatus, cfg.statusEvery * 1000);
-  }
-
-  window.wallpaperPropertyListener = {
-    applyUserProperties(p) {
-      const root = document.documentElement.style;
-      if (p.schemecolor) { cfg.main = weColor(p.schemecolor.value); root.setProperty("--main", rgb(cfg.main)); }
-      if (p.accentcolor) { cfg.accent = weColor(p.accentcolor.value); root.setProperty("--accent", rgb(cfg.accent)); }
-      if (p.botname) document.getElementById("name").textContent = p.botname.value;
-      if (p.tagline) document.getElementById("tagline").textContent = p.tagline.value;
-      if (p.showclock) { cfg.clock = p.showclock.value; document.getElementById("clock").style.display = cfg.clock ? "" : "none"; }
-      if (p.use24h) { cfg.h24 = p.use24h.value; tick(); }
-      if (p.particles) { cfg.particles = p.particles.value; seed(); }
-      if (p.spin) cfg.spin = p.spin.value;
-      if (p.audioreact) cfg.audio = p.audioreact.value;
-      if (p.statusinterval) cfg.statusEvery = p.statusinterval.value;
-      if (p.statusurl) cfg.statusUrl = p.statusurl.value.trim();
-      if (p.statusurl || p.statusinterval) restartStatus();
-    }
-  };
-
-  if (window.wallpaperRegisterAudioListener) {
-    window.wallpaperRegisterAudioListener(a => {
-      if (!cfg.audio) return;
-      let s = 0; for (let i = 0; i < 16; i++) s += a[i] + a[i + 64]; // low bands, both channels
-      level = Math.max(level, Math.min(1, s / 16));
-    });
-  }
-
-  addEventListener("resize", resize);
-  resize(); seed(); tick(); setInterval(tick, 1000);
-  requestAnimationFrame(frame);
-})();
-</script>
+<div id="status"><h3>Astrix status</h3><div id="rows"></div></div>
+<script src="astrix.js"></script>
 </body>
 </html>

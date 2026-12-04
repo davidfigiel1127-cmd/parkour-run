@@ -1,0 +1,9 @@
+{
+  "name": "astrix-wallpaper-src",
+  "private": true,
+  "description": "Source for wallpaper-engine/astrix/astrix.js",
+  "scripts": {
+    "build": "esbuild main.js --bundle --minify --format=iife --target=chrome100 --outfile=../astrix/astrix.js"
+  },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "0.187.0" }
+}

@@ -1,24 +1,143 @@
 {
-	"title" : "Astrix",
-	"description" : "Animated workspace wallpaper for the Astrix Discord bot, with an optional live status panel.",
-	"type" : "web",
-	"file" : "index.html",
-	"preview" : "preview.jpg",
-	"tags" : [ "Abstract", "Technology" ],
-	"general" : {
-		"supportsaudioprocessing" : true,
-		"properties" : {
-			"schemecolor" : { "order" : 0, "text" : "ui_browse_properties_scheme_color", "type" : "color", "value" : "0.345 0.396 0.949" },
-			"accentcolor" : { "order" : 1, "text" : "Accent color", "type" : "color", "value" : "0.922 0.271 0.62" },
-			"botname" : { "order" : 2, "text" : "Bot name", "type" : "textinput", "value" : "Astrix" },
-			"tagline" : { "order" : 3, "text" : "Tagline", "type" : "textinput", "value" : "online · listening for /commands" },
-			"showclock" : { "order" : 4, "text" : "Show clock", "type" : "bool", "value" : true },
-			"use24h" : { "order" : 5, "text" : "24-hour clock", "type" : "bool", "value" : false, "condition" : "showclock.value == true" },
-			"particles" : { "order" : 6, "text" : "Particle count", "type" : "slider", "min" : 0, "max" : 400, "value" : 160, "editable" : true },
-			"spin" : { "order" : 7, "text" : "Spin speed", "type" : "slider", "min" : 0, "max" : 100, "value" : 25, "editable" : true },
-			"audioreact" : { "order" : 8, "text" : "React to audio", "type" : "bool", "value" : true },
-			"statusurl" : { "order" : 9, "text" : "Status URL (JSON, optional)", "type" : "textinput", "value" : "" },
-			"statusinterval" : { "order" : 10, "text" : "Status refresh (seconds)", "type" : "slider", "min" : 10, "max" : 300, "value" : 30, "condition" : "statusurl.value != ''" }
+	"title": "Astrix",
+	"description": "Cinematic 3D wallpaper for the Astrix Discord bot: a glass-and-neon emblem over a wet reflective floor, with volumetric light, dust, bokeh and mouse parallax.",
+	"type": "web",
+	"file": "index.html",
+	"preview": "preview.jpg",
+	"tags": [
+		"Abstract",
+		"Technology",
+		"Sci-Fi"
+	],
+	"general": {
+		"supportsaudioprocessing": true,
+		"properties": {
+			"schemecolor": {
+				"order": 0,
+				"text": "ui_browse_properties_scheme_color",
+				"type": "color",
+				"value": "0.345 0.396 0.949"
+			},
+			"accentcolor": {
+				"order": 1,
+				"text": "Accent color",
+				"type": "color",
+				"value": "0.922 0.271 0.62"
+			},
+			"botname": {
+				"order": 2,
+				"text": "Bot name",
+				"type": "textinput",
+				"value": "Astrix"
+			},
+			"tagline": {
+				"order": 3,
+				"text": "Tagline",
+				"type": "textinput",
+				"value": "online \u00b7 listening for /commands"
+			},
+			"showtitle": {
+				"order": 4,
+				"text": "Show name",
+				"type": "bool",
+				"value": true
+			},
+			"showclock": {
+				"order": 5,
+				"text": "Show clock",
+				"type": "bool",
+				"value": true
+			},
+			"use24h": {
+				"order": 6,
+				"text": "24-hour clock",
+				"type": "bool",
+				"value": false,
+				"condition": "showclock.value == true"
+			},
+			"quality": {
+				"order": 7,
+				"text": "Render quality",
+				"type": "combo",
+				"value": "1",
+				"options": [
+					{
+						"label": "Low (fast)",
+						"value": "0.6"
+					},
+					{
+						"label": "Medium",
+						"value": "0.8"
+					},
+					{
+						"label": "High",
+						"value": "1"
+					}
+				]
+			},
+			"bloom": {
+				"order": 8,
+				"text": "Glow strength",
+				"type": "slider",
+				"min": 0,
+				"max": 150,
+				"value": 50,
+				"editable": true
+			},
+			"beam": {
+				"order": 9,
+				"text": "Light beam",
+				"type": "bool",
+				"value": true
+			},
+			"particles": {
+				"order": 10,
+				"text": "Dust particles",
+				"type": "slider",
+				"min": 0,
+				"max": 2000,
+				"value": 600,
+				"editable": true
+			},
+			"spin": {
+				"order": 11,
+				"text": "Spin speed",
+				"type": "slider",
+				"min": 0,
+				"max": 100,
+				"value": 25,
+				"editable": true
+			},
+			"parallax": {
+				"order": 12,
+				"text": "Mouse parallax",
+				"type": "slider",
+				"min": 0,
+				"max": 100,
+				"value": 50,
+				"editable": true
+			},
+			"audioreact": {
+				"order": 13,
+				"text": "React to audio",
+				"type": "bool",
+				"value": true
+			},
+			"statusurl": {
+				"order": 14,
+				"text": "Status URL (JSON, optional)",
+				"type": "textinput",
+				"value": ""
+			},
+			"statusinterval": {
+				"order": 15,
+				"text": "Status refresh (seconds)",
+				"type": "slider",
+				"min": 10,
+				"max": 300,
+				"value": 30,
+				"condition": "statusurl.value != ''"
+			}
 		}
 	}
 }
