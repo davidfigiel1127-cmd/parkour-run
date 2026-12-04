@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Asterisk</title>
+<title>Astrix</title>
 <style>
   :root { --main: rgb(88,101,242); --accent: rgb(235,69,158); }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0c14; color: #e8e9f3;
@@ -29,7 +29,7 @@
 <body>
 <canvas id="bg"></canvas>
 <div id="clock"><div id="time"></div><div id="date"></div></div>
-<div id="title"><div id="name">Asterisk</div><div id="tagline">online · listening for /commands</div></div>
+<div id="title"><div id="name">Astrix</div><div id="tagline">online · listening for /commands</div></div>
 <div id="status"><h3>Bot status</h3><div id="rows"></div></div>
 <script>
 (() => {
@@ -51,7 +51,7 @@
       vx: (Math.random() - .5) * .00012, vy: -.00004 - Math.random() * .00012, hue: Math.random() < .25 }));
   }
 
-  function drawAsterisk(cx, cy, r, rot, pulse) {
+  function drawEmblem(cx, cy, r, rot, pulse) {
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
     const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 2.4);
     g.addColorStop(0, rgb(cfg.main, .35 + pulse * .3)); g.addColorStop(1, rgb(cfg.main, 0));
@@ -89,7 +89,7 @@
     }
 
     const r = Math.min(W, H) * .14, breathe = (Math.sin(t * 1.4) + 1) * .5 * .25;
-    drawAsterisk(W / 2, H * .42, r, t * cfg.spin / 100, Math.min(1, breathe + level));
+    drawEmblem(W / 2, H * .42, r, t * cfg.spin / 100, Math.min(1, breathe + level));
     requestAnimationFrame(frame);
   }
 

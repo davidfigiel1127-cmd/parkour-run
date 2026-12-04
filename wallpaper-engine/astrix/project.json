@@ -1,6 +1,6 @@
 {
-	"title" : "Asterisk",
-	"description" : "Animated workspace wallpaper for the Asterisk Discord bot, with an optional live status panel.",
+	"title" : "Astrix",
+	"description" : "Animated workspace wallpaper for the Astrix Discord bot, with an optional live status panel.",
 	"type" : "web",
 	"file" : "index.html",
 	"preview" : "preview.jpg",
@@ -10,7 +10,7 @@
 		"properties" : {
 			"schemecolor" : { "order" : 0, "text" : "ui_browse_properties_scheme_color", "type" : "color", "value" : "0.345 0.396 0.949" },
 			"accentcolor" : { "order" : 1, "text" : "Accent color", "type" : "color", "value" : "0.922 0.271 0.62" },
-			"botname" : { "order" : 2, "text" : "Bot name", "type" : "textinput", "value" : "Asterisk" },
+			"botname" : { "order" : 2, "text" : "Bot name", "type" : "textinput", "value" : "Astrix" },
 			"tagline" : { "order" : 3, "text" : "Tagline", "type" : "textinput", "value" : "online · listening for /commands" },
 			"showclock" : { "order" : 4, "text" : "Show clock", "type" : "bool", "value" : true },
 			"use24h" : { "order" : 5, "text" : "24-hour clock", "type" : "bool", "value" : false, "condition" : "showclock.value == true" },

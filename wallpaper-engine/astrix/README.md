@@ -1,11 +1,11 @@
-# Asterisk: Wallpaper Engine workspace
+# Astrix: Wallpaper Engine workspace
 
-An animated web wallpaper for the Asterisk Discord bot: a glowing, slowly spinning asterisk,
+An animated web wallpaper for the Astrix Discord bot: a glowing, slowly spinning asterisk emblem,
 drifting particles, a clock, and an optional live status panel.
 
 ## Install
 
-1. Copy this `asterisk` folder to your Windows PC.
+1. Copy this `astrix` folder to your Windows PC.
 2. In Wallpaper Engine, click **Open Wallpaper → Open from File** and pick `index.html`.
    (Or open the Editor, choose **Create Wallpaper**, and drop `index.html` in.)
 3. Change the settings in the wallpaper's properties panel on the right.
@@ -18,7 +18,7 @@ drifting particles, a clock, and an optional live status panel.
 | Bot name, Tagline | The text under the logo |
 | Show clock, 24-hour clock | Clock in the top-right corner |
 | Particle count, Spin speed | Animation density and speed |
-| React to audio | The asterisk pulses with your system audio |
+| React to audio | The emblem pulses with your system audio |
 | Status URL | Optional. A JSON endpoint from your bot; shown bottom-left |
 
 ## Live status (optional)
